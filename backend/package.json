@@ -5,7 +5,9 @@
     "deploy": "wrangler deploy --minify src/index.ts"
   },
   "dependencies": {
-    "@prisma/extension-accelerate": "^1.1.0",
+    "@neondatabase/serverless": "^0.10.4",
+    "@prisma/adapter-neon": "^5.22.0",
+    "@prisma/client": "^5.22.0",
     "@singhjaskaran/dhillonfitness-common": "^1.4.0",
     "bcrypt-ts": "^5.0.2",
     "date-fns": "^3.6.0",
@@ -14,7 +16,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240529.0",
-    "prisma": "^5.17.0",
+    "prisma": "^5.22.0",
     "wrangler": "^3.57.2"
   }
 }

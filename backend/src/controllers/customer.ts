@@ -1,6 +1,5 @@
 import { Context } from "hono";
-import { PrismaClient } from "@prisma/client/edge";
-import { withAccelerate } from "@prisma/extension-accelerate";
+import { getPrisma } from "../helpers/prisma";
 import {
   z_addProductBalance,
   z_clearBalance,
@@ -31,9 +30,7 @@ export async function CreateCustomer(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     let balance: number = 0;
     let isMembershipExist;
@@ -119,9 +116,7 @@ export async function UpdateCustomer(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const { id, ...dataToBeUpdated } = data;
 
@@ -164,9 +159,7 @@ export async function DeleteCustomer(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     await prisma.userMembership.deleteMany({
       where: {
@@ -209,9 +202,7 @@ export async function RenewCustomerMembership(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const isMembershipExist = await prisma.membership.findUnique({
       where: {
@@ -308,9 +299,7 @@ export async function DeleteCustomerMembership(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const user = await prisma.user.findUnique({
       where: {
@@ -384,9 +373,7 @@ export async function UpdateCustomerMembership(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const { id, ...dataToBeUpdated } = data;
 
@@ -421,9 +408,7 @@ export async function UpdateCustomerMembership(c: Context) {
 
 export async function GetAllCustomers(c: Context) {
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const customers = await prisma.user.findMany({
       select: {
@@ -482,9 +467,7 @@ export async function GetCustomerDetails(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const customer = await prisma.user.findUnique({
       where: {
@@ -548,9 +531,7 @@ export async function GetCustomerMemberships(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const customerMemberships = await prisma.userMembership.findMany({
       where: {
@@ -604,9 +585,7 @@ export async function CustomerActivation(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const now = new Date();
     const utcOffsetMinutes = now.getTimezoneOffset();
@@ -687,9 +666,7 @@ export async function ClearUserBalance(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const { userId, amount, type } = data;
 
@@ -775,9 +752,7 @@ export async function addProductBalance(c: Context) {
     });
   }
 
-  const prisma = new PrismaClient({
-    datasourceUrl: c.env.DATABASE_URL,
-  }).$extends(withAccelerate());
+  const prisma = getPrisma(c.env.DATABASE_URL);
 
   try {
     const { userId, amount } = data;
@@ -837,9 +812,7 @@ export async function clearProductBalance(c: Context) {
     });
   }
 
-  const prisma = new PrismaClient({
-    datasourceUrl: c.env.DATABASE_URL,
-  }).$extends(withAccelerate());
+  const prisma = getPrisma(c.env.DATABASE_URL);
 
   try {
     const { userId, amount } = data;

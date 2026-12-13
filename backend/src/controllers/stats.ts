@@ -1,6 +1,5 @@
 import { Context } from "hono";
-import { PrismaClient } from "@prisma/client/edge";
-import { withAccelerate } from "@prisma/extension-accelerate";
+import { getPrisma } from "../helpers/prisma";
 import {
   parseISO,
   startOfDay,
@@ -15,9 +14,7 @@ const timeZone: string = "Asia/Kolkata";
 
 export async function GetYearlySales(c: Context) {
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const now = new Date();
 
@@ -72,9 +69,7 @@ export async function GetYearlySales(c: Context) {
 
 export async function GetDailySales(c: Context) {
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const now = new Date();
 
@@ -124,9 +119,7 @@ export async function GetDailySales(c: Context) {
 
 export async function GetMembershipStats(c: Context) {
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const startDateParam = c.req.param("startOfToday");
     const startDate = parseISO(startDateParam);
@@ -198,9 +191,7 @@ export async function GetMembershipStats(c: Context) {
 
 export async function GetTodaysBirthdayCount(c: Context) {
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const now = new Date();
 
@@ -251,9 +242,7 @@ export async function GetTodaysBirthdayCount(c: Context) {
 
 export async function GetUsersWithBalance(c: Context) {
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const users = await prisma.user.findMany({
       where: {
@@ -286,9 +275,7 @@ export async function GetUsersWithBalance(c: Context) {
 
 export async function GetUsersWithProductBalance(c: Context) {
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const users = await prisma.user.findMany({
       where: {

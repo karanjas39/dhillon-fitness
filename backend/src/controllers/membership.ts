@@ -1,6 +1,5 @@
 import { Context } from "hono";
-import { PrismaClient } from "@prisma/client/edge";
-import { withAccelerate } from "@prisma/extension-accelerate";
+import { getPrisma } from "../helpers/prisma";
 import {
   z_createMembership,
   z_id,
@@ -22,9 +21,7 @@ export async function CreateMembership(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const newMembership = await prisma.membership.create({
       data: {
@@ -66,9 +63,7 @@ export async function UpdateMembership(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const { id, ...dataToUpdate } = data;
 
@@ -116,9 +111,7 @@ export async function GetAllMemberships(c: Context) {
     });
   }
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     let membershipIds;
 
@@ -176,9 +169,7 @@ export async function GetMembershipById(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const membership = await prisma.membership.findUnique({
       where: {
@@ -202,9 +193,7 @@ export async function GetMembershipById(c: Context) {
 
 export async function GetExpiredMemberships(c: Context) {
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const nowUTC = new Date();
     const istOffsetMinutes = 330;

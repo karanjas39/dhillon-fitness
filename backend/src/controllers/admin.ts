@@ -1,6 +1,5 @@
 import { Context } from "hono";
-import { PrismaClient } from "@prisma/client/edge";
-import { withAccelerate } from "@prisma/extension-accelerate";
+import { getPrisma } from "../helpers/prisma";
 import {
   z_updateAdmin,
   z_updatePassword,
@@ -22,9 +21,7 @@ export async function ChangePassword(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     if (data.newPassword != data.confirmNewPassword)
       throw new Error("Confirmed Password is not same.");
@@ -74,9 +71,7 @@ export async function AdminDetails(c: Context) {
   const adminId: string = c.get("adminId");
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const admin = await prisma.admin.findUnique({
       where: {
@@ -121,9 +116,7 @@ export async function UpdateAdmin(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const updatedAdmin = await prisma.admin.update({
       where: {

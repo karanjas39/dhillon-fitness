@@ -1,7 +1,6 @@
 import { Context } from "hono";
 import { sign } from "hono/jwt";
-import { PrismaClient } from "@prisma/client/edge";
-import { withAccelerate } from "@prisma/extension-accelerate";
+import { getPrisma } from "../helpers/prisma";
 import { z_signin } from "@singhjaskaran/dhillonfitness-common";
 import { compareSync } from "bcrypt-ts";
 
@@ -19,9 +18,7 @@ export async function Signin(c: Context) {
   }
 
   try {
-    const prisma = new PrismaClient({
-      datasourceUrl: c.env.DATABASE_URL,
-    }).$extends(withAccelerate());
+    const prisma = getPrisma(c.env.DATABASE_URL);
 
     const isAdminExist = await prisma.admin.findUnique({
       where: {
